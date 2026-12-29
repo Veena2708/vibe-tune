@@ -45,13 +45,13 @@ export const AiStudioView: React.FC = () => {
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-extrabold uppercase tracking-wider">
           <Wand2 className="w-4 h-4 text-purple-400 animate-pulse" />
-          AI Studio
+          Playlist Studio
         </div>
         <h1 className="text-4xl sm:text-5xl font-black text-white font-['Space_Grotesk'] tracking-tight">
           Create your vibe
         </h1>
         <p className="text-slate-400 text-sm">
-          Describe the mood, activity, duration, or feeling you want, and VibeTune AI will synthesize an optimal custom playlist for you.
+          Describe an activity or mood. A local keyword rule selects matching fictional demo tracks; it does not generate music or call an AI model.
         </p>
       </div>
 
@@ -163,7 +163,7 @@ export const AiStudioView: React.FC = () => {
                   className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-purple-500/30 transition-all"
                 >
                   <Play className="w-4 h-4 fill-white" />
-                  <span>Play AI Playlist</span>
+                  <span>Play suggested playlist</span>
                 </button>
               </div>
             </div>
@@ -205,3 +205,4 @@ export const AiStudioView: React.FC = () => {
     </div>
   );
 };
+

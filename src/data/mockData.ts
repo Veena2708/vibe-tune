@@ -269,7 +269,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Lo-Fi',
     mood: 'Focus',
     bpm: 82,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
     moodScores: { energy: 38, happiness: 65, calmness: 88, focus: 94 },
     lyrics: [
       '[00:10] Steam rises gently from the ceramic cup',
@@ -294,7 +293,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Lo-Fi',
     mood: 'Rainy',
     bpm: 78,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
     moodScores: { energy: 28, happiness: 52, calmness: 95, focus: 89 },
     lyrics: [
       '[00:15] Raindrops falling on the window pane',
@@ -318,7 +316,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Lo-Fi',
     mood: 'Focus',
     bpm: 85,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
     moodScores: { energy: 45, happiness: 58, calmness: 82, focus: 96 },
     lyrics: [
       '[00:20] Terminal glowing in a darkened room',
@@ -342,7 +339,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Synthwave',
     mood: 'Night Drive',
     bpm: 118,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
     moodScores: { energy: 86, happiness: 72, calmness: 42, focus: 78 },
     lyrics: [
       '[00:15] Neon lights reflection on the wet highway',
@@ -366,7 +362,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Synthwave',
     mood: 'Energy',
     bpm: 124,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
     moodScores: { energy: 91, happiness: 80, calmness: 30, focus: 68 },
     lyrics: [
       '[00:10] Laser pulses cut through vector space',
@@ -390,7 +385,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Synthwave',
     mood: 'Night Drive',
     bpm: 112,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
     moodScores: { energy: 82, happiness: 75, calmness: 50, focus: 80 },
     lyrics: [
       '[00:12] High above the city towers glowing purple pink',
@@ -414,7 +408,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Chillhop',
     mood: 'Chill',
     bpm: 75,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
     moodScores: { energy: 32, happiness: 78, calmness: 92, focus: 84 },
     lyrics: [
       '[00:10] Warm acoustic chords over a lazy snare',
@@ -438,7 +431,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Chillhop',
     mood: 'Chill',
     bpm: 80,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
     moodScores: { energy: 35, happiness: 82, calmness: 90, focus: 85 },
     lyrics: [
       '[00:15] Golden leaves rustling outside the porch',
@@ -462,7 +454,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Chillhop',
     mood: 'Rainy',
     bpm: 76,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
     moodScores: { energy: 25, happiness: 60, calmness: 96, focus: 91 },
     lyrics: [
       '[00:10] Soft rain tapping a melancholy song',
@@ -486,7 +477,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Cyberpunk',
     mood: 'Workout',
     bpm: 140,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
     moodScores: { energy: 98, happiness: 65, calmness: 15, focus: 75 },
     lyrics: [
       '[00:15] Pushing limiters into red zone power',
@@ -510,7 +500,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Cyberpunk',
     mood: 'Energy',
     bpm: 138,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3',
     moodScores: { energy: 95, happiness: 70, calmness: 20, focus: 70 },
     lyrics: [
       '[00:10] System overload, ignition initiated',
@@ -534,7 +523,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Cyberpunk',
     mood: 'Workout',
     bpm: 145,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',
     moodScores: { energy: 99, happiness: 55, calmness: 10, focus: 78 },
     lyrics: [
       '[00:20] Industrial kicks echoing down dark alleyways',
@@ -558,7 +546,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Neo-Classical',
     mood: 'Meditation',
     bpm: 65,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3',
     moodScores: { energy: 20, happiness: 75, calmness: 98, focus: 92 },
     lyrics: [
       '[00:20] First light of morning breaking soft and clear',
@@ -582,7 +569,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Neo-Classical',
     mood: 'Meditation',
     bpm: 60,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3',
     moodScores: { energy: 15, happiness: 70, calmness: 99, focus: 95 },
     lyrics: [
       '[00:30] Breathe in tranquility, release all tension',
@@ -606,7 +592,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Neo-Classical',
     mood: 'Focus',
     bpm: 70,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3',
     moodScores: { energy: 25, happiness: 65, calmness: 94, focus: 97 },
     lyrics: [
       '[00:15] Twilight hues settling on quiet keys',
@@ -630,7 +615,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Ambient',
     mood: 'Meditation',
     bpm: 55,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3',
     moodScores: { energy: 10, happiness: 60, calmness: 100, focus: 90 },
     lyrics: [
       '[00:30] Drift beyond the stars into infinite void',
@@ -654,7 +638,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Ambient',
     mood: 'Meditation',
     bpm: 50,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
     moodScores: { energy: 12, happiness: 68, calmness: 98, focus: 88 },
     lyrics: [
       '[00:20] Floating light as air on cosmic waves',
@@ -678,7 +661,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Indie Pop',
     mood: 'Party',
     bpm: 115,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
     moodScores: { energy: 85, happiness: 90, calmness: 35, focus: 60 },
     lyrics: [
       '[00:15] Ringing my phone at twelve past midnight',
@@ -702,7 +684,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Indie Pop',
     mood: 'Energy',
     bpm: 110,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
     moodScores: { energy: 80, happiness: 92, calmness: 45, focus: 65 },
     lyrics: [
       '[00:12] Golden hour sunlight shining on your face',
@@ -726,7 +707,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Indie Pop',
     mood: 'Chill',
     bpm: 102,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
     moodScores: { energy: 65, happiness: 85, calmness: 60, focus: 72 },
     lyrics: [
       '[00:14] Soft vocal harmonies floating over breeze',
@@ -750,7 +730,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Synthwave',
     mood: 'Night Drive',
     bpm: 116,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
     moodScores: { energy: 84, happiness: 70, calmness: 48, focus: 82 },
     lyrics: [
       '[00:15] Tachometer climbing on empty interstate',
@@ -774,7 +753,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Synthwave',
     mood: 'Night Drive',
     bpm: 114,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
     moodScores: { energy: 78, happiness: 74, calmness: 55, focus: 79 },
     lyrics: [
       '[00:12] Pacific breeze mixing with analog heat',
@@ -798,7 +776,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Ambient',
     mood: 'Meditation',
     bpm: 48,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
     moodScores: { energy: 10, happiness: 65, calmness: 100, focus: 92 },
     lyrics: [
       '[00:40] Tuning mind and body into golden ratio',
@@ -822,7 +799,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Ambient',
     mood: 'Meditation',
     bpm: 52,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
     moodScores: { energy: 14, happiness: 60, calmness: 99, focus: 88 },
     lyrics: [
       '[00:30] Singing bowls ringing over mountain air',
@@ -846,7 +822,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Deep House',
     mood: 'Party',
     bpm: 122,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
     moodScores: { energy: 88, happiness: 85, calmness: 40, focus: 75 },
     lyrics: [
       '[00:20] Four-on-the-floor kick drumming steady deep',
@@ -870,7 +845,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Deep House',
     mood: 'Party',
     bpm: 120,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
     moodScores: { energy: 84, happiness: 88, calmness: 45, focus: 70 },
     lyrics: [
       '[00:15] Warm sunset breeze over city roof tops',
@@ -894,7 +868,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Lo-Fi',
     mood: 'Chill',
     bpm: 76,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3',
     moodScores: { energy: 35, happiness: 80, calmness: 91, focus: 86 },
     lyrics: [
       '[00:10] Morning espresso and quiet newspaper pages',
@@ -918,7 +891,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Neo-Classical',
     mood: 'Focus',
     bpm: 68,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',
     moodScores: { energy: 22, happiness: 65, calmness: 93, focus: 98 },
     lyrics: [
       '[00:30] Orchestral swells painting galaxies bright',
@@ -942,7 +914,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Cyberpunk',
     mood: 'Workout',
     bpm: 142,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3',
     moodScores: { energy: 97, happiness: 58, calmness: 12, focus: 80 },
     lyrics: [
       '[00:15] Glitch code executing through copper wire',
@@ -966,7 +937,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Deep House',
     mood: 'Energy',
     bpm: 124,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3',
     moodScores: { energy: 87, happiness: 86, calmness: 38, focus: 74 },
     lyrics: [
       '[00:20] Colors refracting in crystal clear sound',
@@ -990,7 +960,6 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Chillhop',
     mood: 'Rainy',
     bpm: 78,
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3',
     moodScores: { energy: 30, happiness: 62, calmness: 94, focus: 88 },
     lyrics: [
       '[00:12] Cassette tape slowing in warm purple haze',
@@ -1209,3 +1178,4 @@ export const MOCK_INSIGHTS: ListeningInsightsData = {
     ]
   }
 };
+

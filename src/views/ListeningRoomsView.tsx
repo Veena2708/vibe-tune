@@ -14,7 +14,7 @@ export const ListeningRoomsView: React.FC = () => {
     setActiveRoom(room);
     const roomTrack = MOCK_SONGS.find(s => s.id === room.currentTrackId) || MOCK_SONGS[0];
     playTrack(roomTrack, MOCK_SONGS);
-    addToast('Joined Listening Room', `Synced with ${room.activeListeners} active listeners in "${room.name}" 📻`, 'success');
+    addToast('Joined Listening Room', `Opened local room preview "${room.name}"`, 'success');
   };
 
   const handleSendMessage = (e: React.FormEvent) => {
@@ -45,13 +45,13 @@ export const ListeningRoomsView: React.FC = () => {
       <div className="space-y-2">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold uppercase tracking-wider">
           <Radio className="w-4 h-4 text-emerald-400 animate-pulse" />
-          Synchronized Social Audio
+          Listening room prototype
         </div>
         <h1 className="text-4xl font-black text-white font-['Space_Grotesk']">
           Listening Rooms
         </h1>
         <p className="text-slate-400 text-sm">
-          Listen to music together in real-time with developers, creators, and ambient explorers around the globe.
+          Explore sample rooms and local-only chat. No real-time networking or other listeners are connected.
         </p>
       </div>
 
@@ -74,7 +74,7 @@ export const ListeningRoomsView: React.FC = () => {
                   <img src={room.coverUrl} alt={room.name} className="w-full h-full object-cover" />
                   <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                    {room.activeListeners} LIVE
+                    {room.activeListeners} SAMPLE
                   </span>
                   <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded text-[10px] font-bold bg-purple-950/80 text-purple-300 border border-purple-500/40">
                     {room.vibeTag}
@@ -105,7 +105,7 @@ export const ListeningRoomsView: React.FC = () => {
                 }`}
               >
                 <Radio className="w-4 h-4" />
-                <span>{isCurrentJoined ? 'Currently Synced' : 'Join Room'}</span>
+                <span>{isCurrentJoined ? 'Previewing' : 'Open Demo'}</span>
               </button>
             </div>
           );
@@ -122,7 +122,7 @@ export const ListeningRoomsView: React.FC = () => {
                   {activeRoom.name}
                 </h2>
                 <span className="text-xs text-emerald-300 font-mono">
-                  Hosted by {activeRoom.hostName} • {activeRoom.activeListeners} Synced Listeners
+                  Hosted by {activeRoom.hostName} • {activeRoom.activeListeners} Sample Listeners
                 </span>
               </div>
             </div>
@@ -172,7 +172,7 @@ export const ListeningRoomsView: React.FC = () => {
 
             <div className="glass-card p-4 rounded-2xl border border-white/5 space-y-3 h-80 flex flex-col">
               <h4 className="text-xs font-bold text-white uppercase tracking-wider pb-2 border-b border-white/10">
-                Room Synced Queue
+                Sample Room Queue
               </h4>
               <div className="flex-1 overflow-y-auto space-y-2 scrollbar-thin">
                 {activeRoom.upcomingTrackIds.map((tid, idx) => {
@@ -197,3 +197,4 @@ export const ListeningRoomsView: React.FC = () => {
     </div>
   );
 };
+

@@ -9,6 +9,7 @@ export const LocalVaultView: React.FC = () => {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
       addLocalVaultTracks(e.target.files);
+      e.target.value = '';
     }
   };
 
@@ -23,18 +24,19 @@ export const LocalVaultView: React.FC = () => {
       <div className="space-y-2">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-bold uppercase tracking-wider">
           <FolderLock className="w-4 h-4 text-purple-400" />
-          Offline Security Vault
+          Session-only local playback
         </div>
         <h1 className="text-4xl font-black text-white font-['Space_Grotesk']">
           Local Vault
         </h1>
         <p className="text-slate-400 text-sm">
-          Import and stream your local audio files directly from your PC. Completely private and local playback.
+          Choose audio you are authorized to play. Files are opened locally for this session; no audio is uploaded.
         </p>
       </div>
 
       <div 
-        onClick={triggerUpload}
+        onDragOver={event => event.preventDefault()}
+        onDrop={event => { event.preventDefault(); if (event.dataTransfer.files.length) addLocalVaultTracks(event.dataTransfer.files); }}
         className="glass-panel p-10 rounded-3xl border-2 border-dashed border-purple-500/40 hover:border-purple-400 transition-all text-center space-y-4 cursor-pointer group bg-gradient-to-b from-purple-950/20 to-slate-950"
       >
         <input 
@@ -55,12 +57,13 @@ export const LocalVaultView: React.FC = () => {
             Select or Drag Audio Files from Your Computer
           </h3>
           <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
-            Supports MP3, WAV, FLAC, OGG, and AAC files. Metadata extracted locally in your browser.
+            Up to 100 MiB per file. Browser-supported audio formats only; duration is read locally.
           </p>
         </div>
 
         <button 
           type="button"
+          onClick={triggerUpload}
           className="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-lg shadow-purple-500/30 transition-all inline-flex items-center gap-2"
         >
           <FileAudio className="w-4 h-4" />
@@ -71,7 +74,7 @@ export const LocalVaultView: React.FC = () => {
       <div className="glass-card p-4 rounded-2xl border border-emerald-500/30 flex items-center gap-3 text-xs text-emerald-300">
         <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
         <span>
-          100% Local Privacy: Your audio files remain stored safely on your device and are never uploaded to any remote server or cloud.
+          Audio uses in-memory browser object URLs. This is not encrypted storage; imported tracks disappear when you reload.
         </span>
       </div>
 
@@ -133,3 +136,4 @@ export const LocalVaultView: React.FC = () => {
     </div>
   );
 };
+
