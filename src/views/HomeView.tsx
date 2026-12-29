@@ -38,7 +38,7 @@ export const HomeView: React.FC = () => {
             {getGreeting()}, <span className="bg-gradient-to-r from-purple-400 via-fuchsia-300 to-indigo-300 bg-clip-text text-transparent">Alex</span>
           </h1>
           <p className="text-slate-400 text-sm mt-1">
-            VibeTune AI analyzed your 10 PM listening patterns. Ready for your flow session?
+            Explore sample playlists, procedural demo tones and your own local audio.
           </p>
         </div>
         <button
@@ -55,7 +55,7 @@ export const HomeView: React.FC = () => {
         <div className="max-w-2xl relative z-10 space-y-4">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40 uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-            AI Audio Engine
+            Web Audio Demo
           </span>
           <h2 className="text-4xl sm:text-5xl font-black text-white leading-tight font-['Space_Grotesk']">
             Music for every mood
@@ -121,7 +121,7 @@ export const HomeView: React.FC = () => {
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-bold text-white flex items-center gap-2 font-['Space_Grotesk']">
             <Sparkles className="w-5 h-5 text-purple-400" />
-            Made For You • AI Recommendations
+            Recommended demo playlists
           </h2>
         </div>
 
@@ -237,3 +237,4 @@ export const HomeView: React.FC = () => {
     </div>
   );
 };
+

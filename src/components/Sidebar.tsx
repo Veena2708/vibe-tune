@@ -22,7 +22,7 @@ export const Sidebar: React.FC = () => {
     { id: 'search', label: 'Search', icon: Search },
     { id: 'discover', label: 'Discover', icon: Compass },
     { id: 'library', label: 'Your Library', icon: Library },
-    { id: 'ai-studio', label: 'AI Studio', icon: Sparkles, badge: 'AI' },
+    { id: 'ai-studio', label: 'Playlist Studio', icon: Sparkles },
     { id: 'focus-mode', label: 'Focus Mode', icon: Target },
     { id: 'insights', label: 'Listening Insights', icon: BarChart3 },
     { id: 'rooms', label: 'Listening Rooms', icon: Radio, badge: 'LIVE' },
@@ -55,7 +55,7 @@ export const Sidebar: React.FC = () => {
               <span className="w-2 h-2 rounded-full bg-purple-500 animate-ping"></span>
             </span>
             <span className="text-[10px] uppercase font-bold tracking-wider text-purple-400 block -mt-1">
-              AI Music Experience
+              Music Player Prototype
             </span>
           </div>
         </div>
@@ -134,3 +134,4 @@ export const Sidebar: React.FC = () => {
     </aside>
   );
 };
+

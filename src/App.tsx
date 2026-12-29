@@ -33,7 +33,7 @@ const MainContent: React.FC = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // Don't trigger shortcuts if typing inside input or textarea
       const target = e.target as HTMLElement;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || target?.closest('input, textarea, select, button, [contenteditable=true]')) {
         return;
       }
 
@@ -135,3 +135,4 @@ export function App() {
 }
 
 export default App;
+

@@ -19,13 +19,13 @@ export const InsightsView: React.FC = () => {
         <div>
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-bold uppercase tracking-wider mb-2">
             <BarChart3 className="w-4 h-4 text-purple-400" />
-            Personal Analytics
+            Sample Analytics
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-white font-['Space_Grotesk']">
-            Your Music Insights
+            Example Listening Insights
           </h1>
           <p className="text-slate-400 text-sm mt-1">
-            Comprehensive breakdown of your listening habits, acoustic trends, and sonic profile.
+            Illustrative analytics populated from sample data, not measured listening history.
           </p>
         </div>
 
@@ -184,3 +184,4 @@ export const InsightsView: React.FC = () => {
     </div>
   );
 };
+

@@ -28,7 +28,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenShortcuts }) => {
           className="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-semibold shadow-lg shadow-purple-500/20 transition-all hover:scale-105 active:scale-95"
         >
           <Sparkles className="w-3.5 h-3.5 text-purple-200 animate-pulse" />
-          <span>AI Vibe Studio</span>
+          <span>Playlist Studio</span>
         </button>
 
         <button
@@ -72,10 +72,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenShortcuts }) => {
           </div>
           <div className="hidden sm:block text-left">
             <span className="block text-xs font-bold text-white group-hover:text-purple-300 transition-colors">Alex Vibe</span>
-            <span className="block text-[10px] text-purple-400 font-mono">PRO MEMBER</span>
+            <span className="block text-[10px] text-purple-400 font-mono">DEMO PROFILE</span>
           </div>
         </div>
       </div>
     </header>
   );
 };
+

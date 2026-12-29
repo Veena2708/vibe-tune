@@ -7,6 +7,13 @@ export const MoodAnalysisPanel: React.FC = () => {
 
   if (!showMoodPanel || !currentTrack) return null;
 
+  if (currentTrack.isLocal) return (
+    <div className="fixed bottom-28 right-6 w-80 glass-panel p-6 rounded-2xl border border-white/10 z-40">
+      <button onClick={toggleMoodPanel} className="float-right text-slate-300" aria-label="Close mood panel">×</button>
+      <h3 className="font-bold text-white">Local audio</h3>
+      <p className="text-sm text-slate-300 mt-2">No automatic mood, BPM or emotion analysis is performed.</p>
+    </div>
+  );
   const { energy, happiness, calmness, focus } = currentTrack.moodScores;
 
   const getBarColor = (score: number) => {
@@ -21,7 +28,7 @@ export const MoodAnalysisPanel: React.FC = () => {
       <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
         <div className="flex items-center gap-2">
           <Activity className="w-4 h-4 text-purple-400 animate-pulse" />
-          <h3 className="text-sm font-bold text-white font-['Space_Grotesk']">Live Mood Analysis</h3>
+          <h3 className="text-sm font-bold text-white font-['Space_Grotesk']">Sample Mood Metadata</h3>
         </div>
         <button onClick={toggleMoodPanel} className="text-slate-400 hover:text-white">
           <X className="w-4 h-4" />
@@ -106,8 +113,9 @@ export const MoodAnalysisPanel: React.FC = () => {
 
       <div className="mt-4 pt-3 border-t border-white/10 flex items-center gap-2 text-[11px] text-purple-300">
         <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-        <span>VibeTune AI Real-Time Audio Metric</span>
+        <span>Illustrative catalogue metadata; no audio analysis</span>
       </div>
     </div>
   );
 };
+

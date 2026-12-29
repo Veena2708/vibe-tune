@@ -1,9 +1,11 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
 import type { 
   Song, Playlist, NavTab, ToastNotification, MoodType 
 } from '../types';
 import { MOCK_SONGS, MOCK_PLAYLISTS } from '../data/mockData';
 import { audioEngine } from '../services/audioEngine';
+import { nextIndex, shuffleRemaining } from '../services/playbackPolicy';
+import { readLocalAudio } from '../services/localAudio';
 
 interface FocusSessionState {
   mode: string;
@@ -110,8 +112,8 @@ export const VibeTuneProvider: React.FC<{ children: ReactNode }> = ({ children }
     isActive: false,
     isPaused: false,
     ambientSound: 'rain',
-    completedSessions: 3,
-    totalFocusMinutes: 75
+    completedSessions: 0,
+    totalFocusMinutes: 0
   });
 
   const addToast = useCallback((title: string, message: string, type: 'info' | 'success' | 'ai' | 'warning' = 'info') => {
@@ -136,85 +138,72 @@ export const VibeTuneProvider: React.FC<{ children: ReactNode }> = ({ children }
     }
   }, [theme]);
 
+  const advanceRef = useRef<() => void>(() => {});
+  const localUrls = useRef(new Set<string>());
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    const urls = localUrls.current;
+    return () => {
+      mountedRef.current = false;
+      audioEngine.stop();
+      for (const url of urls) URL.revokeObjectURL(url);
+      urls.clear();
+    };
+  }, []);
+
   const playTrack = useCallback((song: Song, newQueue?: Song[]) => {
-    const targetQueue = newQueue || queue;
-    const index = targetQueue.findIndex(s => s.id === song.id);
-
-    if (newQueue) {
-      setQueue(newQueue);
-    }
-    if (index !== -1) {
-      setQueueIndex(index);
-    }
-
-    const previousSong = currentTrack;
+    let targetQueue = newQueue || queue;
+    let index = targetQueue.findIndex(s => s.id === song.id);
+    if (index === -1) { targetQueue = [song, ...targetQueue]; index = 0; }
+    if (newQueue && isShuffle) targetQueue = shuffleRemaining(targetQueue, index);
+    setQueue(targetQueue);
+    setQueueIndex(index);
     setCurrentTrack(song);
     setDuration(song.duration);
     setCurrentTime(0);
-
     setRecentlyPlayed(prev => [song, ...prev.filter(s => s.id !== song.id)].slice(0, 15));
-
-    const handleEnded = () => {
-      nextTrack();
-    };
-
-    const handleTimeUpdate = (t: number) => {
-      setCurrentTime(t);
-    };
-
-    if (smartTransitionEnabled && previousSong && previousSong.id !== song.id) {
-      audioEngine.triggerSmartTransition(previousSong, song, () => {
-        setIsPlaying(true);
-      });
-    } else {
-      audioEngine.playTrack(song, handleTimeUpdate, handleEnded);
-      setIsPlaying(true);
-    }
-  }, [queue, currentTrack, smartTransitionEnabled]);
+    void audioEngine.playTrack(song, {
+      onTime: setCurrentTime,
+      onDuration: setDuration,
+      onPlaying: setIsPlaying,
+      onEnded: () => advanceRef.current(),
+      onError: message => addToast('Playback unavailable', message, 'warning'),
+    }, smartTransitionEnabled);
+  }, [queue, isShuffle, smartTransitionEnabled, addToast]);
 
   const togglePlay = useCallback(() => {
     if (!currentTrack) return;
-    if (isPlaying) {
-      audioEngine.pause();
-      setIsPlaying(false);
-    } else {
-      audioEngine.resume();
-      setIsPlaying(true);
-    }
-  }, [currentTrack, isPlaying]);
+    if (isPlaying) audioEngine.pause();
+    else if (audioEngine.hasTrack(currentTrack.id)) {
+      if (currentTime >= duration) audioEngine.seek(0);
+      void audioEngine.resume();
+    } else playTrack(currentTrack);
+  }, [currentTrack, isPlaying, currentTime, duration, playTrack]);
 
   const nextTrack = useCallback(() => {
-    if (queue.length === 0) return;
-    let nextIdx = queueIndex + 1;
-    if (isShuffle) {
-      nextIdx = Math.floor(Math.random() * queue.length);
-    } else if (nextIdx >= queue.length) {
-      nextIdx = 0;
-    }
-    setQueueIndex(nextIdx);
-    const nextSong = queue[nextIdx];
-    if (nextSong) {
-      playTrack(nextSong);
-    }
-  }, [queue, queueIndex, isShuffle, playTrack]);
+    const index = nextIndex(queue.length, queueIndex, isRepeat);
+    if (index !== null) playTrack(queue[index]);
+  }, [queue, queueIndex, isRepeat, playTrack]);
+
+  useEffect(() => {
+    advanceRef.current = () => {
+      const index = nextIndex(queue.length, queueIndex, isRepeat, true);
+      if (index !== null) playTrack(queue[index]);
+    };
+  }, [queue, queueIndex, isRepeat, playTrack]);
 
   const prevTrack = useCallback(() => {
     if (queue.length === 0) return;
-    let prevIdx = queueIndex - 1;
-    if (prevIdx < 0) {
-      prevIdx = queue.length - 1;
-    }
-    setQueueIndex(prevIdx);
-    const prevSong = queue[prevIdx];
-    if (prevSong) {
-      playTrack(prevSong);
-    }
-  }, [queue, queueIndex, playTrack]);
+    if (currentTime > 3) { audioEngine.seek(0); return; }
+    if (queueIndex > 0) playTrack(queue[queueIndex - 1]);
+    else if (isRepeat === 'all') playTrack(queue[queue.length - 1]);
+    else audioEngine.seek(0);
+  }, [queue, queueIndex, currentTime, isRepeat, playTrack]);
 
   const seek = useCallback((seconds: number) => {
-    setCurrentTime(seconds);
-    audioEngine.seek(seconds);
-  }, []);
+    if (audioEngine.hasTrack(currentTrack?.id || '')) audioEngine.seek(seconds);
+  }, [currentTrack]);
 
   const setVolume = useCallback((vol: number) => {
     setVolumeState(vol);
@@ -225,7 +214,9 @@ export const VibeTuneProvider: React.FC<{ children: ReactNode }> = ({ children }
   const toggleMute = useCallback(() => {
     if (isMuted) {
       setIsMuted(false);
-      audioEngine.setVolume(volume || 0.85);
+      const restored = volume || 0.85;
+      setVolumeState(restored);
+      audioEngine.setVolume(restored);
     } else {
       setIsMuted(true);
       audioEngine.setVolume(0);
@@ -247,9 +238,10 @@ export const VibeTuneProvider: React.FC<{ children: ReactNode }> = ({ children }
   }, [addToast]);
 
   const toggleShuffle = useCallback(() => {
-    setIsShuffle(prev => !prev);
-    addToast('Playback Mode', !isShuffle ? 'Shuffle mode enabled 🔀' : 'Shuffle disabled', 'info');
-  }, [isShuffle, addToast]);
+    setIsShuffle(!isShuffle);
+    if (!isShuffle) setQueue(prev => shuffleRemaining(prev, queueIndex));
+    addToast('Playback Mode', !isShuffle ? 'Remaining queue shuffled' : 'Shuffle disabled; queue order retained', 'info');
+  }, [isShuffle, queueIndex, addToast]);
 
   const cycleRepeat = useCallback(() => {
     const modes: ('off' | 'all' | 'one')[] = ['off', 'all', 'one'];
@@ -261,7 +253,7 @@ export const VibeTuneProvider: React.FC<{ children: ReactNode }> = ({ children }
   const toggleSmartTransition = useCallback(() => {
     setSmartTransitionEnabled(prev => {
       const next = !prev;
-      addToast('Smart Transitions', next ? 'Smart Transition crossfades activated ✨' : 'Smart Transitions turned off', 'ai');
+      addToast('Smart Transitions', next ? 'Demo tone fade-in enabled' : 'Demo tone fade-in disabled', 'ai');
       return next;
     });
   }, [addToast]);
@@ -302,41 +294,57 @@ export const VibeTuneProvider: React.FC<{ children: ReactNode }> = ({ children }
   }, [addToast]);
 
   const addLocalVaultTracks = useCallback((files: FileList | File[]) => {
-    const newTracks: Song[] = [];
-    Array.from(files).forEach((file, i) => {
-      const objectUrl = URL.createObjectURL(file);
-      const titleWithoutExt = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
-      const song: Song = {
-        id: 'local-' + Date.now() + '-' + i,
-        title: titleWithoutExt,
-        artist: 'Local Artist / File',
-        artistId: 'local-art',
-        album: 'Local Vault Collection',
-        albumId: 'local-alb',
-        coverUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80',
-        duration: 210,
-        genre: 'Local Audio',
-        mood: 'Chill',
-        bpm: 100,
-        audioUrl: objectUrl,
-        moodScores: { energy: 60, happiness: 70, calmness: 70, focus: 75 },
-        lyrics: ['[00:05] Local user file loaded successfully', '[00:30] Pure uncompressed local sound'],
-        releaseDate: new Date().toISOString().split('T')[0],
-        playCount: 1,
-        isLocal: true,
-        fileRef: file
-      };
-      newTracks.push(song);
-    });
-
-    setLocalVaultTracks(prev => [...newTracks, ...prev]);
-    addToast('Local Vault Updated', `Imported ${newTracks.length} audio file(s) into your Local Vault`, 'success');
+    const selected = Array.from(files);
+    void (async () => {
+      const newTracks: Song[] = [];
+      for (const file of selected) {
+        try {
+          const { url, duration } = await readLocalAudio(file);
+          if (!mountedRef.current) { URL.revokeObjectURL(url); continue; }
+          localUrls.current.add(url);
+          const title = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+          newTracks.push({
+            id: 'local-' + (globalThis.crypto?.randomUUID?.() ?? (Date.now() + '-' + Math.random().toString(36).slice(2))), title,
+            artist: 'Local file', artistId: 'local-art',
+            album: 'Local Vault', albumId: 'local-alb',
+            coverUrl: '/logo.svg', duration,
+            genre: 'Local Audio', mood: 'Chill', bpm: 0,
+            audioUrl: url, moodScores: { energy: 0, happiness: 0, calmness: 0, focus: 0 },
+            lyrics: [], releaseDate: new Date().toISOString().split('T')[0],
+            playCount: 0, isLocal: true, fileRef: file,
+          });
+        } catch { if (mountedRef.current) addToast('Import skipped', file.name + ': unsupported, invalid or too large.', 'warning'); }
+      }
+      if (mountedRef.current && newTracks.length) {
+        setLocalVaultTracks(prev => [...newTracks, ...prev]);
+        addToast('Local Vault Updated', 'Imported ' + newTracks.length + ' audio file(s) for this session.', 'success');
+      }
+    })();
   }, [addToast]);
 
   const removeLocalVaultTrack = useCallback((songId: string) => {
+    const track = localVaultTracks.find(s => s.id === songId);
+    if (!track) return;
+    if (currentTrack?.id === songId) {
+      audioEngine.stop();
+      setCurrentTrack(null);
+      setCurrentTime(0);
+      setDuration(0);
+      setIsPlaying(false);
+    }
+    if (track.audioUrl) {
+      URL.revokeObjectURL(track.audioUrl);
+      localUrls.current.delete(track.audioUrl);
+    }
+    const nextQueue = queue.filter(s => s.id !== songId);
+    setQueue(nextQueue);
+    setQueueIndex(Math.max(0, nextQueue.findIndex(s => s.id === currentTrack?.id)));
     setLocalVaultTracks(prev => prev.filter(s => s.id !== songId));
-    addToast('Vault Updated', 'Removed local file from vault', 'info');
-  }, [addToast]);
+    setRecentlyPlayed(prev => prev.filter(s => s.id !== songId));
+    setLikedSongIds(prev => new Set([...prev].filter(id => id !== songId)));
+    setPlaylists(prev => prev.map(pl => ({ ...pl, trackIds: pl.trackIds.filter(id => id !== songId) })));
+    addToast('Vault Updated', 'Removed local file from this session.', 'info');
+  }, [localVaultTracks, currentTrack, queue, addToast]);
 
   const generateAiPlaylist = useCallback((prompt: string): Playlist => {
     const lower = prompt.toLowerCase();
@@ -363,7 +371,7 @@ export const VibeTuneProvider: React.FC<{ children: ReactNode }> = ({ children }
     } else if (lower.includes('meditat') || lower.includes('sleep') || lower.includes('calm')) {
       targetMood = 'Meditation';
       targetGenre = 'Ambient';
-      title = '432Hz Celestial Sanctuary';
+      title = 'Ambient Calm Session';
     }
 
     const matching = MOCK_SONGS.filter(s => s.mood === targetMood || s.genre === targetGenre);
@@ -374,18 +382,18 @@ export const VibeTuneProvider: React.FC<{ children: ReactNode }> = ({ children }
     const newAiPl: Playlist = {
       id: 'ai-gen-' + Date.now(),
       title,
-      description: `Intelligently curated for: "${prompt}"`,
+      description: `Rule-based suggestion for: "${prompt}"`,
       coverUrl: selectedTracks[0]?.coverUrl || MOCK_SONGS[0].coverUrl,
       mood: targetMood,
       genre: targetGenre,
       trackIds: selectedTracks.map(t => t.id),
-      createdBy: 'VibeTune AI Engine',
+      createdBy: 'VibeTune playlist rules',
       isAiGenerated: true,
       createdAt: new Date().toLocaleDateString()
     };
 
     setPlaylists(prev => [newAiPl, ...prev]);
-    addToast('AI Generation Complete 🪄', `Generated custom playlist "${title}" based on your prompt!`, 'ai');
+    addToast('Playlist generated', `Generated custom playlist "${title}" based on your prompt!`, 'ai');
     return newAiPl;
   }, [addToast]);
 
@@ -410,14 +418,15 @@ export const VibeTuneProvider: React.FC<{ children: ReactNode }> = ({ children }
     if (filtered[0]) {
       playTrack(filtered[0], filtered);
     }
-    addToast('Smart Queue Generated', `Queue populated with ${filtered.length} optimal tracks for your session`, 'ai');
+    addToast('Smart Queue Generated', `Queue populated with ${filtered.length} matching demo tracks for your session`, 'ai');
   }, [playTrack, addToast]);
 
   const optimizeQueue = useCallback(() => {
     const sorted = [...queue].sort((a, b) => a.bpm - b.bpm);
     setQueue(sorted);
-    addToast('Queue Optimized', 'Re-ordered tracks for seamless BPM and energy transitions ⚡', 'ai');
-  }, [queue, addToast]);
+    setQueueIndex(Math.max(0, sorted.findIndex(track => track.id === currentTrack?.id)));
+    addToast('Queue Optimized', 'Re-ordered tracks by example BPM metadata', 'ai');
+  }, [queue, currentTrack, addToast]);
 
   useEffect(() => {
     let timer: number | null = null;
@@ -504,3 +513,4 @@ export const useVibeTune = () => {
   }
   return context;
 };
+

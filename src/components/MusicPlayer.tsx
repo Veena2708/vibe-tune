@@ -137,9 +137,10 @@ export const MusicPlayer: React.FC = () => {
           <div className="relative flex-1 group">
             <input 
               type="range"
+              aria-label="Playback position"
               min={0}
-              max={duration || 100}
-              value={currentTime}
+              max={duration || 1}
+              value={Math.min(currentTime, duration || 1)}
               onChange={handleSeekChange}
               className="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-purple-500 group-hover:h-2 transition-all"
             />
@@ -160,17 +161,17 @@ export const MusicPlayer: React.FC = () => {
               ? 'bg-purple-500/20 text-purple-300 border-purple-500/40 shadow-[0_0_10px_rgba(168,85,247,0.2)]' 
               : 'bg-white/5 text-slate-400 border-white/10 hover:text-slate-200'
           }`}
-          title="Smart Transitions Crossfade"
+          title="Demo tone fade-in"
         >
           <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-          <span className="hidden lg:inline text-[11px]">Smart Fade</span>
+          <span className="hidden lg:inline text-[11px]">Demo Fade</span>
         </button>
 
         {/* Mood Analysis Button */}
         <button
           onClick={toggleMoodPanel}
           className={`p-2 rounded-full transition-all ${showMoodPanel ? 'text-purple-300 bg-purple-500/20 border border-purple-500/40' : 'text-slate-400 hover:text-white'}`}
-          title="Live Mood Analysis"
+          title="Sample Mood Metadata"
         >
           <Activity className="w-4 h-4" />
         </button>
@@ -179,7 +180,7 @@ export const MusicPlayer: React.FC = () => {
         <button
           onClick={toggleLyrics}
           className={`p-2 rounded-full transition-all ${showLyrics ? 'text-purple-300 bg-purple-500/20 border border-purple-500/40' : 'text-slate-400 hover:text-white'}`}
-          title="Song Lyrics"
+          title="Fictional track notes"
         >
           <FileText className="w-4 h-4" />
         </button>
@@ -188,7 +189,7 @@ export const MusicPlayer: React.FC = () => {
         <button
           onClick={toggleQueue}
           className={`p-2 rounded-full transition-all ${showQueue ? 'text-purple-300 bg-purple-500/20 border border-purple-500/40' : 'text-slate-400 hover:text-white'}`}
-          title="Smart AI Queue"
+          title="Queue"
         >
           <ListMusic className="w-4 h-4" />
         </button>
@@ -212,3 +213,4 @@ export const MusicPlayer: React.FC = () => {
     </div>
   );
 };
+
